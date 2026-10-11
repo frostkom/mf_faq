@@ -1,7 +1,8 @@
 (function()
 {
 	var el = wp.element.createElement,
-		registerBlockType = wp.blocks.registerBlockType
+		registerBlockType = wp.blocks.registerBlockType,
+		PanelBody = wp.components.PanelBody,
 		InspectorControls = wp.blockEditor.InspectorControls,
 		SelectControl = wp.components.SelectControl;
 
@@ -59,19 +60,23 @@
 				[
 					el(
 						InspectorControls,
-						'div',
+						{key: 'inspector'},
 						el(
-							SelectControl,
-							{
-								label: script_faq_block_wp.faq_parent_label,
-								value: props.attributes.faq_parent,
-								options: convert_php_array_to_block_js(script_faq_block_wp.arr_faq_parents),
-								onChange: function(value)
+							PanelBody,
+							{title: script_faq_block_wp.block_title, initialOpen: true},
+							el(
+								SelectControl,
 								{
-									props.setAttributes({faq_parent: value});
+									label: script_faq_block_wp.faq_parent_label,
+									value: props.attributes.faq_parent,
+									options: convert_php_array_to_block_js(script_faq_block_wp.arr_faq_parents),
+									onChange: function(value)
+									{
+										props.setAttributes({faq_parent: value});
+									}
 								}
-							}
-						),
+							)
+						)
 					),
 					el(
 						'strong',
