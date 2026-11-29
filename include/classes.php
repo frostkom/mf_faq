@@ -25,7 +25,7 @@ class mf_faq
 				$query_where .= " AND post_parent = '".esc_sql($attributes['faq_parent'])."'";
 			}
 
-			$result = $wpdb->get_results($wpdb->prepare("SELECT ID, post_title, post_content FROM ".$wpdb->posts." WHERE post_type = %s AND post_status = %s AND post_content != ''".$query_where." ORDER BY menu_order ASC", $this->post_type, 'publish'));
+			$result = $wpdb->get_results($wpdb->prepare("SELECT ID, post_title, post_content FROM ".$wpdb->posts." WHERE post_type = %s AND post_status = %s AND post_password = '' AND post_content != ''".$query_where." ORDER BY menu_order ASC", $this->post_type, 'publish'));
 
 			foreach($result as $r)
 			{
